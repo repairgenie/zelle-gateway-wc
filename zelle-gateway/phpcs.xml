@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset name="Zelle for WooCommerce">
+	<description>PHP_CodeSniffer configuration for the Zelle for WooCommerce plugin. Applies the WordPress and WooCommerce coding standards to the plugin's PHP files.</description>
+
+	<file>zelle-gateway.php</file>
+	<file>uninstall.php</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg value="ps"/>
+
+	<config name="text_domain" value="zelle-gateway"/>
+	<config name="minimum_supported_wp_version" value="6.4"/>
+	<config name="minimum_wc_version" value="8.0"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="WooCommerce"/>
+
+	<!--
+		Intentional single-file layout.
+
+		WordPress requires the main plugin file to be named after the plugin slug and to
+		carry the plugin header, so the classes it declares cannot live in separate
+		class-*.php files. The gateway and the Checkout block integration are therefore
+		declared inside zelle-gateway.php on purpose, which is the layout the two sniffs
+		below object to.
+	-->
+	<rule ref="WordPress.Files.FileName">
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+	</rule>
+	<rule ref="Generic.Files.OneObjectStructurePerFile">
+		<exclude name="Generic.Files.OneObjectStructurePerFile.MultipleFound"/>
+	</rule>
+
+	<!--
+		manage_woocommerce is created by WooCommerce itself (WC_Install::create_roles()),
+		so WordPress.WP.Capabilities cannot know it from core. Declared here instead of
+		being ignored at the call site.
+	-->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_woocommerce"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
