@@ -1,7 +1,7 @@
 === Zelle for WooCommerce ===
 Requires at least: 6.4
 Tested up to: 7.1
-Requires PHP: 7.4
+Requires PHP: 8.3
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -55,7 +55,7 @@ Zelle for WooCommerce is not affiliated with, endorsed by, or sponsored by Zelle
 
 * WordPress 6.4 and newer
 * WooCommerce 8.x to 11.x
-* PHP 7.4 and newer (tested on PHP 8.3)
+* PHP 8.3 and newer
 * High Performance Order Storage (HPOS) declared compatible
 * Cart and Checkout blocks declared compatible; the gateway appears in the classic shortcode checkout and in the Checkout block
 

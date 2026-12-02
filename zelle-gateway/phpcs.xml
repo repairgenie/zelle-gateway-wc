@@ -12,7 +12,7 @@
 	<config name="text_domain" value="zelle-gateway"/>
 	<config name="minimum_supported_wp_version" value="6.4"/>
 	<config name="minimum_wc_version" value="8.0"/>
-	<config name="testVersion" value="7.4-"/>
+	<config name="testVersion" value="8.3-"/>
 
 	<rule ref="WordPress"/>
 	<rule ref="WooCommerce"/>
